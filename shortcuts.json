@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Ficello/Anki-Customize-Keyboard-Shortcuts/main/schemas/shortcuts-v1.json",
+  "schema_version": 1,
+  "addon_name": "Spotlight Background",
+  "shortcuts": [
+    {
+      "id": "spotlight.like",
+      "label": "Spotlight: Aimer la photo (Garder en favori)",
+      "scope": "main",
+      "default": "Ctrl+J",
+      "fallbacks": ["Alt+J", "Ctrl+Shift+J"]
+    },
+    {
+      "id": "spotlight.dislike",
+      "label": "Spotlight: Ne plus afficher cette photo",
+      "scope": "main",
+      "default": "Ctrl+K",
+      "fallbacks": ["Alt+K", "Ctrl+Shift+K"]
+    },
+    {
+      "id": "spotlight.next",
+      "label": "Spotlight: Passer a la photo suivante",
+      "scope": "main",
+      "default": "Ctrl+;",
+      "fallbacks": ["Alt+;", "Ctrl+Shift+;"]
+    }
+  ]
+}

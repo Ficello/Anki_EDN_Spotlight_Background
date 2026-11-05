@@ -164,21 +164,41 @@ class SpotlightUI:
 
         menu.addSeparator()
 
+        broker = getattr(mw, "shortcut_broker", None)
+        def _claim_spotlight(action_id, label, preferred):
+            if broker and hasattr(broker, "claim"):
+                try:
+                    return broker.claim(
+                        action_id=action_id,
+                        label=label,
+                        scope="main",
+                        preferred=preferred,
+                        addon_id="spotlight",
+                        addon_name="Spotlight Background"
+                    )
+                except Exception:
+                    pass
+            return preferred[0]
+
+        sc_like = _claim_spotlight("spotlight.like", "Spotlight: Aimer la photo", ["Ctrl+J", "Alt+J", "Ctrl+Shift+J"])
+        sc_dislike = _claim_spotlight("spotlight.dislike", "Spotlight: Ne plus afficher", ["Ctrl+K", "Alt+K", "Ctrl+Shift+K"])
+        sc_next = _claim_spotlight("spotlight.next", "Spotlight: Photo suivante", ["Ctrl+;", "Alt+;", "Ctrl+Shift+;"])
+
         # Action : J'aime
         act_like = QAction("J'aime cette photo (Garder en favori)", mw)
-        act_like.setShortcut(QKeySequence("Ctrl+J"))
+        act_like.setShortcut(QKeySequence(sc_like))
         act_like.triggered.connect(self.on_like)
         menu.addAction(act_like)
 
         # Action : Je n'aime pas
         act_dislike = QAction("Je n'aime pas (Ne plus afficher)", mw)
-        act_dislike.setShortcut(QKeySequence("Ctrl+K"))
+        act_dislike.setShortcut(QKeySequence(sc_dislike))
         act_dislike.triggered.connect(self.on_dislike)
         menu.addAction(act_dislike)
 
         # Action : Suivante
         act_next = QAction("Photo suivante", mw)
-        act_next.setShortcut(QKeySequence("Ctrl+;"))
+        act_next.setShortcut(QKeySequence(sc_next))
         act_next.triggered.connect(self.on_next)
         menu.addAction(act_next)
 
