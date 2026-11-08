@@ -447,11 +447,16 @@ def on_state_did_reset() -> None:
 
 def on_operation_did_execute(changes: Any, handler: Any) -> None:
     """Annule toute tentative d'Anki de figer la page a 0.3 d'opacite lors d'operations en arriere-plan."""
-    if mw and hasattr(mw, "web") and mw.web:
-        try:
-            mw.web.eval("if (document.body && document.body.style.opacity === '0.3') { document.body.style.opacity = ''; }")
-        except Exception:
-            pass
+    def _clear_dim():
+        if mw and hasattr(mw, "web") and mw.web:
+            try:
+                mw.web.eval("if (document.body && (document.body.style.opacity === '0.3' || document.body.style.opacity === '0')) { document.body.style.opacity = ''; }")
+            except Exception:
+                pass
+
+    _clear_dim()
+    for delay in (20, 100):
+        QTimer.singleShot(delay, _clear_dim)
 
 
 def on_reviewer_did_show_question(card: Any) -> None:
@@ -462,8 +467,7 @@ def on_reviewer_did_show_question(card: Any) -> None:
     try:
         if hasattr(mw, "reviewer") and mw.reviewer and hasattr(mw.reviewer, "web"):
             mw.reviewer.web.update()
-            for delay in (50, 150, 300, 500):
-                QTimer.singleShot(delay, lambda: getattr(mw.reviewer, "web", None) and mw.reviewer.web.update())
+            QTimer.singleShot(50, lambda: getattr(mw.reviewer, "web", None) and mw.reviewer.web.update())
     except Exception:
         pass
 
@@ -476,8 +480,7 @@ def on_reviewer_did_show_answer(card: Any) -> None:
     try:
         if hasattr(mw, "reviewer") and mw.reviewer and hasattr(mw.reviewer, "web"):
             mw.reviewer.web.update()
-            for delay in (50, 150, 300, 500):
-                QTimer.singleShot(delay, lambda: getattr(mw.reviewer, "web", None) and mw.reviewer.web.update())
+            QTimer.singleShot(50, lambda: getattr(mw.reviewer, "web", None) and mw.reviewer.web.update())
     except Exception:
         pass
 
